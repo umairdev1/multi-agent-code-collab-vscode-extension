@@ -1,0 +1,98 @@
+{
+  "name": "multi-agent-code",
+  "displayName": "Multi-Agent Code Collaborator",
+  "description": "AI agents debate and collaborate before writing code",
+  "version": "1.0.0",
+  "publisher": "umairdev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Machine Learning"],
+  "activationEvents": [
+    "onView:multiagent.sidebar"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multiagent",
+          "title": "Multi-Agent",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "multiagent": [
+        {
+          "type": "webview",
+          "id": "multiagent.sidebar",
+          "name": "Multi-Agent"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "multiagent.review",
+        "title": "Multi-Agent: Review Current File"
+      },
+      {
+        "command": "multiagent.build",
+        "title": "Multi-Agent: Build Feature"
+      },
+      {
+        "command": "multiagent.explain",
+        "title": "Multi-Agent: Explain Selection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "multiagent.review",
+          "group": "multiagent@1"
+        },
+        {
+          "command": "multiagent.explain",
+          "group": "multiagent@2",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Multi-Agent Code",
+      "properties": {
+        "multiagent.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Anthropic API key"
+        },
+        "multiagent.model": {
+          "type": "string",
+          "default": "claude-sonnet-4-20250514",
+          "description": "Claude model to use"
+        },
+        "multiagent.maxDebateRounds": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum debate rounds before forcing decision"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "@langchain/anthropic": "^0.3.0",
+    "@langchain/core": "^0.3.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
